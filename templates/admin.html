@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Mandi Bot Rules Admin Portal</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 24px;
+            color: #1e293b;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 20px auto;
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 4px 0 0 0; font-size: 14px; opacity: 0.8; }
+        .btn-download {
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .btn-download:hover { background-color: #059669; }
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 460px 1fr;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .panel {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        .panel h2 { margin-top: 0; font-size: 18px; color: #0f172a; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #475569; }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f8fafc;
+        }
+        input:focus, textarea:focus { outline: none; border-color: #2563eb; background-color: #fff; }
+        textarea { height: 160px; resize: vertical; font-family: inherit; }
+        .hint { font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+        
+        /* Live HTML Viewer Custom Styling Blocks */
+        .preview-container {
+            margin-top: 16px;
+            padding: 12px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .preview-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .btn-submit {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover { background-color: #1d4ed8; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th { background-color: #f8fafc; color: #64748b; font-weight: 600; padding: 12px; text-align: left; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        tr:hover { background-color: #f8fafc; }
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 2px;
+            font-weight: 500;
+        }
+        .html-preview {
+            max-height: 120px;
+            overflow-y: auto;
+            background: #fafafa;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            border: 1px solid #f0f0f0;
+        }
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-delete:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h1>IIT Mandi JoSAA Overrides Configuration</h1>
+        <p>Inject deterministic static response layouts directly over weak vector profiles.</p>
+    </div>
+    <a href="/admin/download-json" class="btn-download">⬇️ Download triggers.json</a>
+</div>
+
+<div class="layout-grid">
+    <div class="panel">
+        <h2>Add or Update Rule Profile</h2>
+        <form action="/admin/add" method="POST">
+            <div class="form-group">
+                <label for="rule_id">Rule Target Identity (ID)</label>
+                <input type="text" id="rule_id" name="rule_id" placeholder="e.g., vsq_amenities" required>
+                <div class="hint">Use snake_case format rules. Existing identical strings will update.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="keywords">Trigger Key Phrases</label>
+                <input type="text" id="keywords" name="keywords" placeholder="village square, vsq, shops in campus" required>
+                <div class="hint">Separate with a comma. These serve as samples for array mapping tasks.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="response">HTML Response Block Payload</label>
+                <textarea id="response" name="response" placeholder="&lt;p&gt;Enter data content block tags directly support structures...&lt;/p&gt;" required></textarea>
+                <div class="hint">Accepts standard markup vectors safely including raw structured HTML table frameworks or media URLs.</div>
+            </div>
+
+            <div class="preview-title">👁️ Live HTML Render Preview</div>
+            <div id="html-viewer" class="preview-container">
+                <span style="color: #94a3b8; font-style: italic; font-size: 13px;">Output preview will render here in real-time as you type...</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Commit to Runtime Cache</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Currently Configured Targets ({{ triggers|length }})</h2>
+        {% if triggers|length == 0 %}
+            <p style="color: #64748b; font-style: italic;">No active overrides configured. Use the form tool panel block to instantiate entries.</p>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 140px;">Identity (ID)</th>
+                        <th style="width: 180px;">Assigned Target Phrases</th>
+                        <th>Static Block Blueprint Source String</th>
+                        <th style="width: 80px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trigger in triggers %}
+                    <tr>
+                        <td><strong>{{ trigger.id }}</strong></td>
+                        <td>
+                            {% for kw in trigger.keywords %}
+                                <span class="badge">{{ kw }}</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            <div class="html-preview">
+                                <code>{{ trigger.response | e }}</code>
+                            </div>
+                        </td>
+                        <td style="text-align: center;">
+                            <form action="/admin/delete/{{ trigger.id }}" method="POST" onsubmit="return confirm('Drop rule execution target {{ trigger.id }} immediately? Changes write directly to memory files.');">
+                                <button type="submit" class="btn-delete">Drop</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const htmlInput = document.getElementById("response");
+        const liveViewer = document.getElementById("html-viewer");
+
+        htmlInput.addEventListener("input", function() {
+            const rawHTML = htmlInput.value.trim();
+            
+            if (rawHTML === "") {
+                liveViewer.innerHTML = '<span style="color: #94a3b8; font-style: italic; font-size: 13px;">Output preview will render here in real-time as you type...</span>';
+            } else {
+                // Safely update DOM container with user typed structural layout strings
+                liveViewer.innerHTML = rawHTML;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
